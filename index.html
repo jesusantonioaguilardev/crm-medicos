@@ -376,16 +376,25 @@ $("#file").onchange=async e=>{
 };
 // Sumar avances: mezcla un .json con lo que ya hay, sin reemplazar el resto
 $("#bMerge").onclick=()=>$("#fileMerge").click();
+function mezclar(data){
+ let n=0;
+ Object.keys(data).forEach(k=>{if(k==="__meta")return;db[k]=data[k];n++});
+ (data.__meta&&data.__meta.extra||[]).forEach(x=>{if(!db.__meta.extra.some(y=>y.id===x.id))db.__meta.extra.push(x)});
+ persist();TODOS=construir();return n;
+}
 $("#fileMerge").onchange=async e=>{
  const f=e.target.files[0];if(!f)return;
  try{const data=JSON.parse(await f.text());if(typeof data!=="object"||Array.isArray(data))throw 0;
-  let n=0;
-  Object.keys(data).forEach(k=>{if(k==="__meta")return;db[k]=data[k];n++});
-  (data.__meta&&data.__meta.extra||[]).forEach(x=>{if(!db.__meta.extra.some(y=>y.id===x.id))db.__meta.extra.push(x)});
-  persist();TODOS=construir();render();dlg.close();toast(n+" prospectos actualizados");
+  const n=mezclar(data);render();dlg.close();toast(n+" prospectos actualizados");
  }catch{alert("Ese archivo no es válido.")}
  e.target.value="";
 };
+// Enlace con avances: #avances=<json en base64>. Se aplica una vez y se borra de la barra.
+if(location.hash.startsWith("#avances=")){
+ try{const data=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(location.hash.slice(9))))));
+  const n=mezclar(data);history.replaceState(null,"",location.pathname+location.search);setTimeout(()=>toast(n+" prospectos actualizados"),300);
+ }catch{alert("El enlace de avances no es válido.")}
+}
 // En pantallas chicas, la rueda del mouse también mueve las categorías hacia los lados
 document.querySelectorAll(".row").forEach(r=>r.addEventListener("wheel",e=>{if(r.scrollWidth>r.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){r.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false}));
 render();
