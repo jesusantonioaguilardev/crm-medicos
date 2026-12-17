@@ -30,7 +30,7 @@ header .btn{background:transparent;color:#fff;border-color:#2b3440}
 .chip.on{background:var(--teal);border-color:var(--teal);color:var(--ink)}
 .chip.on b{color:var(--ink)}
 main{max-width:1100px;margin:0 auto;padding:14px 16px 90px}
-.filters{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-bottom:10px}
+.filters{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;margin-bottom:10px}
 input,select,textarea{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink);width:100%;min-width:0}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);border-color:transparent}
 .count{color:var(--muted);font-size:13px;margin:0 2px 10px}
@@ -124,8 +124,10 @@ dialog form .f{margin-top:8px}
  <div class="filters" id="filters">
   <input type="search" id="q" placeholder="Buscar nombre, dirección, nota…">
   <select id="fSub"><option value="">Todo el giro</option></select>
+  <select id="fNiv"><option value="">Toda prioridad</option><option>Alta</option><option>Media</option><option>Baja</option></select>
   <select id="fOrd">
-   <option value="prio">Mejores primero</option>
+   <option value="prio">Mayor prioridad</option>
+   <option value="resenas">Más reseñas</option>
    <option value="seg">Por seguimiento</option>
    <option value="nombre">Por nombre</option>
   </select>
@@ -210,7 +212,14 @@ function save(id,patch,msg){db[id]=Object.assign(get(id),patch);persist();if(msg
 function registrar(id,texto,patch={},contacto=true){const d=get(id);d.hist=[{f:hoy(),h:hora(),t:texto,c:contacto},...d.hist];save(id,Object.assign({hist:d.hist},patch),texto)}
 
 // prioridad: tiene teléfono, no tiene página, tiene reseñas (negocio activo)
-function prio(p){const d=get(p.id);let s=0;if(telDe(p))s+=50;if(!p.red&&p.cat!=="Médicos")s+=20;if(p.red)s+=10;s+=Math.min(30,Math.log10((+p.resenas||0)+1)*12);if(p.rating>=4.5)s+=5;if(d.web==="Sí")s-=40;return s}
+// Puntaje 0-100: más reseñas = negocio con más clientes y más dinero; con teléfono y sin página = más fácil de vender
+function prio(p){const d=get(p.id);let s=Math.min(45,Math.log10((+p.resenas||0)+1)*18);
+ if(telDe(p))s+=25;
+ if(p.cat==="Médicos")s+=12;else if(!p.red)s+=20;else s+=12;
+ if(p.rating>=4.5)s+=5;else if(p.rating>=4)s+=3;
+ if(d.web==="Sí")s-=40;if(d.web==="Mala/vieja")s+=5;
+ return Math.max(0,Math.round(s))}
+const nivel=p=>{const s=prio(p);return s>=70?"Alta":s>=45?"Media":"Baja"};
 
 let vista="hoy",cat="",fEstado="";
 $("#meta").value=db.__meta.meta;
@@ -242,7 +251,7 @@ function card(p){
  const sinWeb=p.cat!=="Médicos"&&!p.red&&d.web!=="Sí";
  return `<article class="card" data-st="${esc(d.estado)}" data-id="${esc(p.id)}">
  <div class="head"><div><p class="name">${esc(p.nombre)}</p><div class="sub mono">${esc(p.cat)}${p.sub?" · "+esc(p.sub):""}</div></div>
- <div class="tags">${p.celtara?'<span class="tag g mono">Celtara</span>':""}${sinWeb?'<span class="tag o mono">Sin página</span>':""}${p.red?`<span class="tag mono">Solo ${esc(p.red)}</span>`:""}${vence?'<span class="tag r mono">Seguimiento hoy</span>':""}</div></div>
+ <div class="tags"><span class="tag mono ${{Alta:"r",Media:"o",Baja:""}[nivel(p)]}" title="Puntaje ${prio(p)}/100">${{Alta:"🔥 ",Media:"",Baja:""}[nivel(p)]}Prioridad ${nivel(p).toLowerCase()}</span>${p.celtara?'<span class="tag g mono">Celtara</span>':""}${sinWeb?'<span class="tag o mono">Sin página</span>':""}${p.red?`<span class="tag mono">Solo ${esc(p.red)}</span>`:""}${vence?'<span class="tag r mono">Seguimiento hoy</span>':""}</div></div>
  <div class="meta">${p.detalle?esc(p.detalle)+"<br>":""}📍 ${esc(p.lugar||"Sin dirección")}${p.precio?` · ${esc(p.precio)}`:""}${p.rating?` · ⭐ ${p.rating}`:""}${p.resenas?` · ${p.resenas} reseñas`:""}
  ${p.link?`<br><a href="${esc(p.link)}" target="_blank" rel="noopener">Ver en ${esc(p.linkTxt)} ↗</a>`:""}</div>
  <div class="quick">
@@ -267,14 +276,15 @@ function card(p){
 }
 
 function filtrar(L){
- const q=$("#q").value.trim().toLowerCase(), sub=$("#fSub").value;
+ const q=$("#q").value.trim().toLowerCase(), sub=$("#fSub").value, niv=$("#fNiv").value;
  return L.filter(p=>{const d=get(p.id);
-  if(cat&&p.cat!==cat)return false; if(fEstado&&d.estado!==fEstado)return false; if(sub&&p.sub!==sub)return false;
+  if(cat&&p.cat!==cat)return false; if(fEstado&&d.estado!==fEstado)return false; if(sub&&p.sub!==sub)return false; if(niv&&nivel(p)!==niv)return false;
   return !q||[p.nombre,p.lugar,p.sub,p.detalle,d.notas,telDe(p)].join(" ").toLowerCase().includes(q)});
 }
 function ordenar(L){
  const o=$("#fOrd").value;
  if(o==="nombre")return L.sort((a,b)=>a.nombre.localeCompare(b.nombre,"es"));
+ if(o==="resenas")return L.sort((a,b)=>(+b.resenas||0)-(+a.resenas||0));
  if(o==="seg")return L.sort((a,b)=>(get(a.id).seguimiento||"9999").localeCompare(get(b.id).seguimiento||"9999"));
  return L.sort((a,b)=>prio(b)-prio(a));
 }
@@ -328,7 +338,7 @@ document.addEventListener("change",e=>{
  const id=el.closest(".card").dataset.id;save(id,{[el.dataset.k]:el.value});
  if(["tel","seguimiento","web"].includes(el.dataset.k))render();
 });
-["q","fSub","fOrd"].forEach(i=>$("#"+i).addEventListener("input",render));
+["q","fSub","fNiv","fOrd"].forEach(i=>$("#"+i).addEventListener("input",render));
 
 // ---- Agregar prospecto
 $("#add").onclick=()=>{$("#fAdd").reset();if(cat)$("#addCat").value=cat;$("#dlgAdd").showModal()};
@@ -346,9 +356,9 @@ const dlg=$("#dlg");$("#opts").onclick=()=>dlg.showModal();$("#bClose").onclick=
 function bajar(nombre,texto,tipo){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([texto],{type:tipo}));a.download=nombre;a.click();URL.revokeObjectURL(a.href)}
 $("#bJson").onclick=()=>bajar(`crm-neurovector-${hoy()}.json`,JSON.stringify(db,null,1),"application/json");
 $("#bCsv").onclick=()=>{
- const cols=["Categoría","Giro","Nombre","Teléfono","Dirección","Calificación","Reseñas","Red social","Enlace","Estado","Último cambio","¿Página web?","Seguimiento","Paquete","Monto","Notas","Intentos"];
+ const cols=["Prioridad","Puntaje","Categoría","Giro","Nombre","Teléfono","Dirección","Calificación","Reseñas","Red social","Enlace","Estado","Último cambio","¿Página web?","Seguimiento","Paquete","Monto","Notas","Intentos"];
  const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
- const rows=TODOS.map(p=>{const d=get(p.id);return[p.cat,p.sub,p.nombre,telDe(p),p.lugar,p.rating,p.resenas,p.red,p.link,d.estado,d.ultimo,d.web,d.seguimiento,d.paquete,d.monto,d.notas,d.hist.length].map(q).join(",")});
+ const rows=TODOS.map(p=>{const d=get(p.id);return[nivel(p),prio(p),p.cat,p.sub,p.nombre,telDe(p),p.lugar,p.rating,p.resenas,p.red,p.link,d.estado,d.ultimo,d.web,d.seguimiento,d.paquete,d.monto,d.notas,d.hist.length].map(q).join(",")});
  bajar(`crm-neurovector-${hoy()}.csv`,"﻿"+[cols.map(q).join(","),...rows].join("\r\n"),"text/csv");
 };
 $("#bImp").onclick=()=>$("#file").click();
