@@ -25,6 +25,7 @@ header .btn{background:transparent;color:#fff;border-color:#2b3440}
 .view.on{background:#fff;color:var(--ink);border-color:#fff;font-weight:600}
 .row{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px;scrollbar-width:none}
 .row::-webkit-scrollbar{display:none}
+@media (min-width:641px){.row{flex-wrap:wrap;overflow:visible}}
 .chip{flex:0 0 auto;border:1px solid #2b3440;border-radius:999px;padding:5px 11px;background:transparent;color:#cdd6df;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
 .chip b{color:#fff;margin-left:4px;font-weight:600}
 .chip.on{background:var(--teal);border-color:var(--teal);color:var(--ink)}
@@ -371,6 +372,8 @@ $("#file").onchange=async e=>{
  }catch{alert("Ese archivo no es un respaldo válido.")}
  e.target.value="";
 };
+// En pantallas chicas, la rueda del mouse también mueve las categorías hacia los lados
+document.querySelectorAll(".row").forEach(r=>r.addEventListener("wheel",e=>{if(r.scrollWidth>r.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){r.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false}));
 render();
 </script>
 </body>
