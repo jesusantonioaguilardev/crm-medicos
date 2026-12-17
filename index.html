@@ -4,58 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>CRM Médicos · NeuroVector</title>
+<title>CRM Prospectos · NeuroVector</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--teal:#00D1B2;--teal-t:#00A88F;--blue:#0091E6;--ink:#0B0F14;--stone:#E8EDF2;--line:#d5dde5;--muted:#5b6672;--bg:#f6f8fa;
---s-pendiente:#e8edf2;--s-contactado:#dbeafe;--s-platica:#fef3c7;--s-propuesta:#ffe4cc;--s-cliente:#ccf5ec;--s-descartado:#ececec}
+:root{--teal:#00D1B2;--teal-t:#00A88F;--blue:#0091E6;--ink:#0B0F14;--stone:#E8EDF2;--line:#d5dde5;--muted:#5b6672;--bg:#f6f8fa;--orange:#FF8A00}
 *{box-sizing:border-box}
 body{margin:0;font-family:Sora,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
-header{background:var(--ink);color:#fff;padding:14px 16px 12px;position:sticky;top:0;z-index:5}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1100px;margin:0 auto}
-h1{font-size:18px;margin:0;font-weight:700}
+header{background:var(--ink);color:#fff;padding:12px 16px 10px;position:sticky;top:0;z-index:5}
+.wrap{max-width:1100px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:17px;margin:0;font-weight:700}
 h1 span{color:var(--teal)}
 .mono{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
-.menu{display:flex;gap:6px}
 .btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
 header .btn{background:transparent;color:#fff;border-color:#2b3440}
-.btn:hover{border-color:var(--teal)}
-.funnel{display:flex;gap:6px;overflow-x:auto;max-width:1100px;margin:12px auto 0;padding-bottom:2px;scrollbar-width:none}
-.funnel::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;border:1px solid #2b3440;border-radius:999px;padding:6px 12px;background:transparent;color:#cdd6df;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
-.chip b{color:#fff;margin-left:4px}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:var(--ink);font-weight:600}
+.views{display:flex;gap:6px;margin-top:10px}
+.view{flex:1;border:1px solid #2b3440;background:transparent;color:#cdd6df;border-radius:10px;padding:8px;font:inherit;font-size:14px;cursor:pointer}
+.view.on{background:#fff;color:var(--ink);border-color:#fff;font-weight:600}
+.row{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid #2b3440;border-radius:999px;padding:5px 11px;background:transparent;color:#cdd6df;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.chip b{color:#fff;margin-left:4px;font-weight:600}
 .chip.on{background:var(--teal);border-color:var(--teal);color:var(--ink)}
 .chip.on b{color:var(--ink)}
-main{max-width:1100px;margin:0 auto;padding:14px 16px 80px}
-.filters{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-bottom:12px}
+main{max-width:1100px;margin:0 auto;padding:14px 16px 90px}
+.filters{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-bottom:10px}
 input,select,textarea{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink);width:100%;min-width:0}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);border-color:transparent}
-label.tog{display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap;padding:0 4px;cursor:pointer}
-label.tog input{width:auto}
 .count{color:var(--muted);font-size:13px;margin:0 2px 10px}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
 .card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:14px;padding:12px 14px}
 .card[data-st="Contactado"]{border-left-color:#3b82f6}
 .card[data-st="En plática"]{border-left-color:#f59e0b}
-.card[data-st="Propuesta enviada"]{border-left-color:#FF8A00}
+.card[data-st="Propuesta enviada"]{border-left-color:var(--orange)}
 .card[data-st="Cliente"]{border-left-color:var(--teal)}
-.card[data-st="Descartado"]{border-left-color:#9aa3ad;opacity:.7}
+.card[data-st="Descartado"]{border-left-color:#9aa3ad;opacity:.65}
 .head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .name{font-weight:600;font-size:15px;margin:0;line-height:1.3}
-.esp{color:var(--teal-t);margin-top:2px}
+.sub{color:var(--teal-t);margin-top:2px}
+.tags{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
 .tag{font-size:10px;padding:2px 7px;border-radius:999px;background:var(--stone);white-space:nowrap}
-.tag.c{background:#ccf5ec;color:#00634f}
+.tag.g{background:#ccf5ec;color:#00634f}
+.tag.o{background:#ffe7cc;color:#8a4a00}
+.tag.r{background:#fde2e2;color:#9b1c1c}
 .meta{color:var(--muted);font-size:13px;margin:6px 0 8px;line-height:1.45}
 .meta a{color:var(--blue)}
 .states{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
 .st{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer;color:var(--ink)}
-.st.on[data-v="Pendiente"]{background:var(--s-pendiente);border-color:#b8c3ce}
-.st.on[data-v="Contactado"]{background:var(--s-contactado);border-color:#3b82f6}
-.st.on[data-v="En plática"]{background:var(--s-platica);border-color:#f59e0b}
-.st.on[data-v="Propuesta enviada"]{background:var(--s-propuesta);border-color:#FF8A00}
-.st.on[data-v="Cliente"]{background:var(--s-cliente);border-color:var(--teal)}
-.st.on[data-v="Descartado"]{background:var(--s-descartado);border-color:#9aa3ad}
+.st.on[data-v="Pendiente"]{background:var(--stone);border-color:#b8c3ce}
+.st.on[data-v="Contactado"]{background:#dbeafe;border-color:#3b82f6}
+.st.on[data-v="En plática"]{background:#fef3c7;border-color:#f59e0b}
+.st.on[data-v="Propuesta enviada"]{background:#ffe4cc;border-color:var(--orange)}
+.st.on[data-v="Cliente"]{background:#ccf5ec;border-color:var(--teal)}
+.st.on[data-v="Descartado"]{background:#ececec;border-color:#9aa3ad}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.q{font:inherit;font-size:12.5px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 10px;cursor:pointer}
+.q.wa{border-color:#25D366;color:#0b7a3a}
+.q:hover{border-color:var(--teal)}
 details summary{cursor:pointer;font-size:13px;color:var(--muted);list-style:none;user-select:none}
 details summary::-webkit-details-marker{display:none}
 details summary::before{content:"＋ "}
@@ -63,50 +70,77 @@ details[open] summary::before{content:"－ "}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .grid .full{grid-column:1/-1}
 .f label{display:block;font-size:11px;color:var(--muted);margin:0 0 3px 2px}
-.actions{display:flex;gap:6px;margin-top:4px}
-.actions a{font-size:12px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+.fu{display:flex;gap:4px;margin-top:4px}
+.fu button{flex:1;font:inherit;font-size:11.5px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px;cursor:pointer}
+.hist{margin:8px 0 0;padding:0;list-style:none;font-size:12px;color:var(--muted);max-height:110px;overflow:auto}
+.hist li{padding:3px 0;border-top:1px dashed var(--line)}
 .last{font-size:11px;color:var(--muted);margin-top:6px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;opacity:0;transition:.2s;pointer-events:none}
+.today{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.goal{display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:10px;background:var(--stone);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:999px;transition:width .3s}
+.goal b{font-size:22px}
+.today p{margin:8px 0 0;font-size:13px;color:var(--muted)}
+h2.sec{font-size:14px;margin:16px 2px 8px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:20}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-dialog{border:none;border-radius:16px;max-width:440px;width:calc(100% - 32px);padding:20px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:6;border-radius:999px;padding:12px 18px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+dialog{border:none;border-radius:16px;max-width:460px;width:calc(100% - 32px);padding:20px}
 dialog::backdrop{background:rgba(11,15,20,.5)}
 dialog h2{margin:0 0 8px;font-size:17px}
 dialog p{font-size:14px;color:var(--muted);line-height:1.5}
 dialog .btn{width:100%;margin-top:8px;text-align:left}
-.empty{text-align:center;color:var(--muted);padding:40px 0}
+dialog form .f{margin-top:8px}
+.empty{text-align:center;color:var(--muted);padding:30px 0}
 @media (max-width:640px){
  .filters{grid-template-columns:1fr 1fr}
  .filters input[type=search]{grid-column:1/-1}
  .list{grid-template-columns:1fr}
- h1{font-size:16px}
+ h1{font-size:15px}
 }
 </style>
 </head>
 <body>
 <header>
- <div class="top">
-  <div>
-   <h1>CRM Médicos <span>·</span> <span translate="no">NeuroVector</span></h1>
-   <div class="mono" style="color:#8b97a3">Hermosillo · Doctoralia</div>
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>CRM Prospectos <span>·</span> <span translate="no">NeuroVector</span></h1>
+    <div class="mono" style="color:#8b97a3">Hermosillo</div>
+   </div>
+   <button class="btn" id="opts">Respaldo</button>
   </div>
-  <div class="menu"><button class="btn" id="opts">Respaldo</button></div>
+  <div class="views">
+   <button class="view on" data-v="hoy">Hoy</button>
+   <button class="view" data-v="todos">Todos</button>
+  </div>
+  <div class="row" id="cats"></div>
+  <div class="row" id="funnel"></div>
  </div>
- <div class="funnel" id="funnel"></div>
 </header>
 
 <main>
- <div class="filters">
-  <input type="search" id="q" placeholder="Buscar nombre, lugar o nota…">
-  <select id="fEsp"><option value="">Todas las especialidades</option></select>
-  <label class="tog"><input type="checkbox" id="fCel"> Solo Celtara</label>
+ <section id="hoyBox"></section>
+ <div class="filters" id="filters">
+  <input type="search" id="q" placeholder="Buscar nombre, dirección, nota…">
+  <select id="fSub"><option value="">Todo el giro</option></select>
+  <select id="fOrd">
+   <option value="prio">Mejores primero</option>
+   <option value="seg">Por seguimiento</option>
+   <option value="nombre">Por nombre</option>
+  </select>
  </div>
  <div class="count" id="count"></div>
  <div class="list" id="list"></div>
 </main>
 
+<button class="btn pri fab" id="add">＋ Agregar</button>
+
 <dialog id="dlg">
  <h2>Respaldo de tus avances</h2>
- <p>Lo que cambias se guarda solo en <b>este navegador</b>. Para pasarlo a otro dispositivo o no perderlo, descarga un respaldo y luego cárgalo donde quieras.</p>
+ <p>Lo que cambias se guarda solo en <b>este navegador</b>. Para pasarlo a otro dispositivo o no perderlo, descarga un respaldo y cárgalo donde quieras.</p>
+ <label class="f" style="display:block;margin-top:6px"><span style="font-size:12px;color:var(--muted)">Meta de contactos por día</span>
+  <input type="number" id="meta" min="1" max="100"></label>
  <button class="btn" id="bJson">⬇ Descargar respaldo (.json)</button>
  <button class="btn" id="bCsv">⬇ Descargar para Excel (.csv)</button>
  <button class="btn" id="bImp">⬆ Cargar respaldo (.json)</button>
@@ -114,91 +148,215 @@ dialog .btn{width:100%;margin-top:8px;text-align:left}
  <button class="btn" id="bClose" style="text-align:center;background:var(--ink);color:#fff">Cerrar</button>
 </dialog>
 
+<dialog id="dlgAdd">
+ <h2>Agregar prospecto</h2>
+ <form id="fAdd" method="dialog">
+  <div class="f"><label>Nombre del negocio</label><input name="nombre" required></div>
+  <div class="f"><label>Categoría</label><select name="cat" id="addCat"></select></div>
+  <div class="f"><label>Giro (opcional)</label><input name="sub" placeholder="Ej. Barbería"></div>
+  <div class="f"><label>Teléfono</label><input name="tel" inputmode="tel"></div>
+  <div class="f"><label>Dirección o zona</label><input name="lugar"></div>
+  <div class="f"><label>¿Quién lo recomendó? / nota</label><input name="notas"></div>
+  <button class="btn pri" style="text-align:center">Guardar</button>
+  <button class="btn" type="button" id="addCancel" style="text-align:center">Cancelar</button>
+ </form>
+</dialog>
+
 <div class="toast" id="toast">Guardado</div>
 
 <script src="datos.js"></script>
+<script src="datos-negocios.js"></script>
 <script>
 const ESTADOS=["Pendiente","Contactado","En plática","Propuesta enviada","Cliente","Descartado"];
+const CATS=["Médicos","Belleza","Restaurantes","Dentistas","Talleres","Gimnasios","Veterinarias","Construcción","Minería e industria","Agencias de viajes","Despachos","Otros"];
+const GANCHO={
+ "Médicos":"una página propia con sus servicios y un botón para agendar por WhatsApp le ayuda a que lo encuentren más pacientes, sin depender solo de Doctoralia",
+ "Belleza":"una página con sus servicios, precios y fotos, y un botón para agendar por WhatsApp, le puede traer más clientas",
+ "Restaurantes":"una página con su menú, fotos y botón para pedir por WhatsApp le puede traer más pedidos",
+ "Dentistas":"una página con sus tratamientos y un botón para agendar cita por WhatsApp le puede traer más pacientes",
+ "Talleres":"una página con sus servicios y ubicación hace que más gente lo encuentre cuando busca taller en Google",
+ "Gimnasios":"una página con horarios, clases y precios le ayuda a conseguir más inscripciones",
+ "Veterinarias":"una página con sus servicios y un botón para agendar por WhatsApp le puede traer más clientes",
+ "Construcción":"una página con sus obras y servicios le da más confianza a quien está por contratar",
+ "Minería e industria":"una página con sus servicios, equipo y proyectos le ayuda a cerrar con empresas y mineras",
+ "Agencias de viajes":"una página con sus paquetes y un botón para cotizar por WhatsApp le puede traer más ventas",
+ "Despachos":"una página con sus servicios le da más confianza a clientes nuevos y le llegan más consultas",
+ "Otros":"una página web le puede ayudar a que más clientes lo encuentren en Google"};
 const KEY="nv-crm-medicos-v1";
 let db=JSON.parse(localStorage.getItem(KEY)||"{}");
-let fEstado="";
+db.__meta=db.__meta||{meta:10,extra:[]};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const get=id=>Object.assign({estado:"Pendiente",tel:"",web:"",paquete:"",monto:"",seguimiento:"",notas:"",ultimo:""},db[id]||{});
 const hoy=()=>new Date().toLocaleDateString("en-CA");
+const masDias=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString("en-CA")};
 const fecha=d=>d?new Date(d+"T12:00").toLocaleDateString("es-MX",{day:"numeric",month:"short"}):"";
-let tt;function toast(m="Guardado"){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1200)}
-function save(id,patch,msg){db[id]=Object.assign(get(id),patch);localStorage.setItem(KEY,JSON.stringify(db));toast(msg)}
+const hora=()=>new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
 
-[...new Set(MEDICOS.map(m=>m.esp))].forEach(e=>$("#fEsp").insertAdjacentHTML("beforeend",`<option>${esc(e)}</option>`));
-
-function funnel(){
- const c={};ESTADOS.forEach(e=>c[e]=0);MEDICOS.forEach(m=>c[get(m.id).estado]++);
- $("#funnel").innerHTML=`<button class="chip ${fEstado?"":"on"}" data-e="">Todos<b>${MEDICOS.length}</b></button>`+
-  ESTADOS.map(e=>`<button class="chip ${fEstado===e?"on":""}" data-e="${e}">${e}<b>${c[e]}</b></button>`).join("");
+// ---- Datos: médicos + negocios de Maps + agregados a mano
+function construir(){
+ const L=[];
+ MEDICOS.forEach(m=>L.push({id:m.id,cat:"Médicos",sub:m.esp,nombre:m.nombre,detalle:m.espec,lugar:m.lugar,tel:"",red:"",rating:"",resenas:m.opiniones,precio:m.precio,celtara:m.celtara,link:m.url,linkTxt:"Doctoralia"}));
+ (typeof NEGOCIOS!=="undefined"?NEGOCIOS:[]).forEach(n=>{const [cat,nombre,tel,lugar,rating,resenas,red,sub,cid]=n;
+  L.push({id:"g:"+cid,cat,sub,nombre,detalle:"",lugar,tel,red,rating,resenas,link:"https://www.google.com/maps?cid="+cid,linkTxt:"Google Maps"})});
+ db.__meta.extra.forEach(x=>L.push(Object.assign({detalle:"",red:"",rating:"",resenas:0,link:"",linkTxt:""},x)));
+ return L;
 }
-$("#funnel").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;fEstado=b.dataset.e;render()};
+let TODOS=construir();
+const get=id=>Object.assign({estado:"Pendiente",tel:"",web:"",paquete:"",monto:"",seguimiento:"",notas:"",ultimo:"",hist:[]},db[id]||{});
+const telDe=p=>get(p.id).tel||p.tel||"";
+const persist=()=>localStorage.setItem(KEY,JSON.stringify(db));
+let tt;function toast(m="Guardado"){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1300)}
+function save(id,patch,msg){db[id]=Object.assign(get(id),patch);persist();if(msg!==false)toast(msg)}
+function registrar(id,texto,patch={},contacto=true){const d=get(id);d.hist=[{f:hoy(),h:hora(),t:texto,c:contacto},...d.hist];save(id,Object.assign({hist:d.hist},patch),texto)}
 
-function card(m){
- const d=get(m.id), tel=d.tel.replace(/\D/g,""), wa=tel?(tel.length===10?"52"+tel:tel):"";
- return `<article class="card" data-st="${esc(d.estado)}" data-id="${esc(m.id)}">
- <div class="head"><div><p class="name">${esc(m.nombre)}</p><div class="esp mono">${esc(m.esp)}</div></div>
- ${m.celtara?'<span class="tag c mono">Celtara</span>':""}</div>
- <div class="meta">${esc(m.espec)}<br>📍 ${esc(m.lugar||"Sin lugar")}${m.precio?` · ${esc(m.precio)}`:""}${m.opiniones?` · ${m.opiniones} opiniones`:""}<br>
- <a href="${esc(m.url)}" target="_blank" rel="noopener">Ver en Doctoralia ↗</a></div>
- <div class="states">${ESTADOS.map(e=>`<button class="st ${d.estado===e?"on":""}" data-v="${e}">${e}</button>`).join("")}</div>
- <details ${d.tel||d.notas||d.seguimiento?"open":""}><summary>Datos y notas${d.seguimiento?` · seguimiento ${fecha(d.seguimiento)}`:""}</summary>
- <div class="grid">
-  <div class="f"><label>Teléfono</label><input data-k="tel" inputmode="tel" value="${esc(d.tel)}" placeholder="662 000 0000"></div>
-  <div class="f"><label>¿Tiene página web?</label><select data-k="web">${["","Sí","No","Mala/vieja"].map(o=>`<option ${d.web===o?"selected":""}>${o}</option>`).join("")}</select></div>
-  <div class="f"><label>Próximo seguimiento</label><input type="date" data-k="seguimiento" value="${esc(d.seguimiento)}"></div>
-  <div class="f"><label>Paquete</label><select data-k="paquete">${["","Web Esencial","Web Profesional","E-commerce","Mantenimiento"].map(o=>`<option ${d.paquete===o?"selected":""}>${o}</option>`).join("")}</select></div>
-  <div class="f full"><label>Monto cotizado (MXN)</label><input data-k="monto" inputmode="numeric" value="${esc(d.monto)}" placeholder="2990"></div>
-  <div class="f full"><label>Notas</label><textarea data-k="notas" rows="2" placeholder="Qué dijo, cuándo volver a llamar…">${esc(d.notas)}</textarea></div>
+// prioridad: tiene teléfono, no tiene página, tiene reseñas (negocio activo)
+function prio(p){const d=get(p.id);let s=0;if(telDe(p))s+=50;if(!p.red&&p.cat!=="Médicos")s+=20;if(p.red)s+=10;s+=Math.min(30,Math.log10((+p.resenas||0)+1)*12);if(p.rating>=4.5)s+=5;if(d.web==="Sí")s-=40;return s}
+
+let vista="hoy",cat="",fEstado="";
+$("#meta").value=db.__meta.meta;
+$("#meta").onchange=e=>{db.__meta.meta=Math.max(1,+e.target.value||10);persist();render()};
+CATS.forEach(c=>$("#addCat").insertAdjacentHTML("beforeend",`<option>${c}</option>`));
+
+function chips(){
+ const base=TODOS.filter(p=>!fEstado||get(p.id).estado===fEstado);
+ const cc={};base.forEach(p=>cc[p.cat]=(cc[p.cat]||0)+1);
+ $("#cats").innerHTML=`<button class="chip ${cat?"":"on"}" data-c="">Todas<b>${base.length}</b></button>`+
+  CATS.filter(c=>cc[c]).map(c=>`<button class="chip ${cat===c?"on":""}" data-c="${esc(c)}">${esc(c)}<b>${cc[c]}</b></button>`).join("");
+ const ec={};ESTADOS.forEach(e=>ec[e]=0);TODOS.filter(p=>!cat||p.cat===cat).forEach(p=>ec[get(p.id).estado]++);
+ $("#funnel").innerHTML=`<button class="chip ${fEstado?"":"on"}" data-e="">Cualquier estado</button>`+
+  ESTADOS.map(e=>`<button class="chip ${fEstado===e?"on":""}" data-e="${e}">${e}<b>${ec[e]}</b></button>`).join("");
+ $("#funnel").style.display=vista==="todos"?"flex":"none";
+ const subs=[...new Set(TODOS.filter(p=>!cat||p.cat===cat).map(p=>p.sub).filter(Boolean))].sort();
+ const cur=$("#fSub").value;
+ $("#fSub").innerHTML=`<option value="">${cat==="Médicos"?"Todas las especialidades":"Todo el giro"}</option>`+subs.map(s=>`<option ${s===cur?"selected":""}>${esc(s)}</option>`).join("");
+}
+$("#cats").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;$("#fSub").value="";render()};
+$("#funnel").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;fEstado=b.dataset.e;render()};
+document.querySelectorAll(".view").forEach(b=>b.onclick=()=>{vista=b.dataset.v;document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x===b));if(vista==="hoy")fEstado="";render();scrollTo(0,0)});
+
+function waMsg(p){return `Hola, buen día. Soy Jesus, de NeuroVector: hacemos páginas web para negocios aquí en Hermosillo. Vi ${p.nombre} y creo que ${GANCHO[p.cat]||GANCHO.Otros}. ¿Le puedo mandar un ejemplo sin compromiso?`}
+function waLink(p){const t=telDe(p).replace(/\D/g,"");if(!t)return"";const n=t.length===10?"52"+t:t;return`https://wa.me/${n}?text=${encodeURIComponent(waMsg(p))}`}
+
+function card(p){
+ const d=get(p.id), tel=telDe(p), wa=waLink(p), vence=d.seguimiento&&d.seguimiento<=hoy()&&!["Cliente","Descartado"].includes(d.estado);
+ const sinWeb=p.cat!=="Médicos"&&!p.red&&d.web!=="Sí";
+ return `<article class="card" data-st="${esc(d.estado)}" data-id="${esc(p.id)}">
+ <div class="head"><div><p class="name">${esc(p.nombre)}</p><div class="sub mono">${esc(p.cat)}${p.sub?" · "+esc(p.sub):""}</div></div>
+ <div class="tags">${p.celtara?'<span class="tag g mono">Celtara</span>':""}${sinWeb?'<span class="tag o mono">Sin página</span>':""}${p.red?`<span class="tag mono">Solo ${esc(p.red)}</span>`:""}${vence?'<span class="tag r mono">Seguimiento hoy</span>':""}</div></div>
+ <div class="meta">${p.detalle?esc(p.detalle)+"<br>":""}📍 ${esc(p.lugar||"Sin dirección")}${p.precio?` · ${esc(p.precio)}`:""}${p.rating?` · ⭐ ${p.rating}`:""}${p.resenas?` · ${p.resenas} reseñas`:""}
+ ${p.link?`<br><a href="${esc(p.link)}" target="_blank" rel="noopener">Ver en ${esc(p.linkTxt)} ↗</a>`:""}</div>
+ <div class="quick">
+  ${tel?`<a class="q" href="tel:${tel.replace(/\D/g,"")}" data-log="Llamé">📞 Llamar</a><a class="q wa" href="${esc(wa)}" target="_blank" rel="noopener" data-log="Mandé WhatsApp">💬 WhatsApp</a>`:'<span class="q" style="cursor:default;color:var(--muted)">Sin teléfono: búscalo en el enlace</span>'}
+  <button class="q" data-act="nocontesto">🔁 No contestó</button>
+  <button class="q" data-act="hable">✅ Hablé</button>
  </div>
- ${tel?`<div class="actions"><a href="tel:${tel}">📞 Llamar</a><a href="https://wa.me/${wa}" target="_blank" rel="noopener">💬 WhatsApp</a></div>`:""}
+ <div class="states">${ESTADOS.map(e=>`<button class="st ${d.estado===e?"on":""}" data-v="${e}">${e}</button>`).join("")}</div>
+ <details ${d.notas||d.hist.length?"open":""}><summary>Datos, notas e historial${d.seguimiento?` · seguimiento ${fecha(d.seguimiento)}`:""}</summary>
+ <div class="grid">
+  <div class="f"><label>Teléfono</label><input data-k="tel" inputmode="tel" value="${esc(d.tel||p.tel)}" placeholder="662 000 0000"></div>
+  <div class="f"><label>¿Tiene página web?</label><select data-k="web">${["","Sí","No","Mala/vieja"].map(o=>`<option ${d.web===o?"selected":""}>${o}</option>`).join("")}</select></div>
+  <div class="f full"><label>Próximo seguimiento</label><input type="date" data-k="seguimiento" value="${esc(d.seguimiento)}">
+   <div class="fu"><button data-fu="1">Mañana</button><button data-fu="3">En 3 días</button><button data-fu="7">En 1 semana</button><button data-fu="0">Quitar</button></div></div>
+  <div class="f"><label>Paquete</label><select data-k="paquete">${["","Página Esencial","Página Negocio","Tienda en línea","Mantenimiento","Empresa/industria"].map(o=>`<option ${d.paquete===o?"selected":""}>${o}</option>`).join("")}</select></div>
+  <div class="f"><label>Monto cotizado (MXN)</label><input data-k="monto" inputmode="numeric" value="${esc(d.monto)}" placeholder="2990"></div>
+  <div class="f full"><label>Notas</label><textarea data-k="notas" rows="2" placeholder="Con quién hablé, qué le interesa…">${esc(d.notas)}</textarea></div>
+ </div>
+ ${d.hist.length?`<ul class="hist">${d.hist.slice(0,20).map(h=>`<li>${fecha(h.f)} ${esc(h.h||"")} · ${esc(h.t)}</li>`).join("")}</ul>`:""}
  </details>
- ${d.ultimo?`<div class="last">Último cambio de estado: ${fecha(d.ultimo)}</div>`:""}
  </article>`;
 }
 
-function render(){
- funnel();
- const q=$("#q").value.trim().toLowerCase(), esp=$("#fEsp").value, cel=$("#fCel").checked;
- const list=MEDICOS.filter(m=>{const d=get(m.id);
-  if(fEstado&&d.estado!==fEstado)return false; if(esp&&m.esp!==esp)return false; if(cel&&!m.celtara)return false;
-  return !q||[m.nombre,m.lugar,m.espec,d.notas,d.tel].join(" ").toLowerCase().includes(q)});
- $("#count").textContent=`${list.length} de ${MEDICOS.length} médicos`;
- $("#list").innerHTML=list.map(card).join("")||'<div class="empty">No hay médicos con esos filtros.</div>';
+function filtrar(L){
+ const q=$("#q").value.trim().toLowerCase(), sub=$("#fSub").value;
+ return L.filter(p=>{const d=get(p.id);
+  if(cat&&p.cat!==cat)return false; if(fEstado&&d.estado!==fEstado)return false; if(sub&&p.sub!==sub)return false;
+  return !q||[p.nombre,p.lugar,p.sub,p.detalle,d.notas,telDe(p)].join(" ").toLowerCase().includes(q)});
+}
+function ordenar(L){
+ const o=$("#fOrd").value;
+ if(o==="nombre")return L.sort((a,b)=>a.nombre.localeCompare(b.nombre,"es"));
+ if(o==="seg")return L.sort((a,b)=>(get(a.id).seguimiento||"9999").localeCompare(get(b.id).seguimiento||"9999"));
+ return L.sort((a,b)=>prio(b)-prio(a));
 }
 
-$("#list").addEventListener("click",e=>{
- const b=e.target.closest(".st");if(!b)return;
- const id=b.closest(".card").dataset.id;save(id,{estado:b.dataset.v,ultimo:hoy()},"Estado: "+b.dataset.v);render();
-});
-$("#list").addEventListener("change",e=>{
- const el=e.target.closest("[data-k]");if(!el)return;
- const id=el.closest(".card").dataset.id;save(id,{[el.dataset.k]:el.value});
- if(["tel","seguimiento"].includes(el.dataset.k))render();
-});
-["q","fEsp","fCel"].forEach(i=>$("#"+i).addEventListener("input",render));
+function render(){
+ chips();
+ const meta=db.__meta.meta;
+ const contactoHoy=p=>get(p.id).hist.some(h=>h.f===hoy()&&h.c);
+ const contactadosHoy=TODOS.filter(contactoHoy).length;
+ const base=filtrar(TODOS);
+ if(vista==="hoy"){
+  const seg=ordenar(base.filter(p=>{const d=get(p.id);return d.seguimiento&&d.seguimiento<=hoy()&&!["Cliente","Descartado"].includes(d.estado)}))
+   .sort((a,b)=>get(a.id).seguimiento.localeCompare(get(b.id).seguimiento));
+  const yaHoy=base.filter(contactoHoy);
+  const faltan=Math.max(0,meta-contactadosHoy);
+  const nuevos=ordenar(base.filter(p=>get(p.id).estado==="Pendiente"&&!get(p.id).hist.some(h=>h.c)&&!seg.includes(p))).slice(0,Math.max(faltan,0));
+  $("#hoyBox").innerHTML=`<div class="today"><div class="goal"><b>${contactadosHoy}/${meta}</b><div class="bar"><i style="width:${Math.min(100,contactadosHoy/meta*100)}%"></i></div></div>
+   <p>${contactadosHoy>=meta?"¡Meta del día cumplida! 🎉 Si te animas, sigue con más.":`Te faltan <b>${faltan}</b> contactos para la meta de hoy. Cuenta cualquier llamada, WhatsApp o "No contestó".`}</p></div>`;
+  $("#filters").style.display=cat?"grid":"none";
+  $("#count").textContent="";
+  $("#list").outerHTML=`<div id="list">${
+   (seg.length?`<h2 class="sec">📅 Seguimientos para hoy (${seg.length})</h2><div class="list">${seg.map(card).join("")}</div>`:"")+
+   (nuevos.length?`<h2 class="sec">🎯 Contacta hoy (${nuevos.length})</h2><div class="list">${nuevos.map(card).join("")}</div>`:"")+
+   (yaHoy.length?`<h2 class="sec">✔ Ya contactados hoy (${yaHoy.length})</h2><div class="list">${yaHoy.map(card).join("")}</div>`:"")+
+   (!seg.length&&!nuevos.length&&!yaHoy.length?'<div class="empty">No hay pendientes en esta categoría.</div>':"")}</div>`;
+ }else{
+  $("#hoyBox").innerHTML="";$("#filters").style.display="grid";
+  const L=ordenar(base);
+  $("#count").textContent=`${L.length} de ${TODOS.length} prospectos`;
+  $("#list").outerHTML=`<div id="list" class="list">${L.map(card).join("")||'<div class="empty">No hay prospectos con esos filtros.</div>'}</div>`;
+ }
+}
 
-// Respaldo
+// ---- Eventos de las tarjetas
+document.addEventListener("click",e=>{
+ const c=e.target.closest(".card");if(!c)return;const id=c.dataset.id;
+ const st=e.target.closest(".st");
+ if(st){const d=get(id);registrar(id,"Estado: "+st.dataset.v,{estado:st.dataset.v,ultimo:hoy()},false);render();return}
+ const lg=e.target.closest("[data-log]");
+ if(lg){const d=get(id);registrar(id,lg.dataset.log,d.estado==="Pendiente"?{estado:"Contactado",ultimo:hoy()}:{});setTimeout(render,300);return}
+ const a=e.target.closest("[data-act]");
+ if(a){const d=get(id);
+  if(a.dataset.act==="nocontesto")registrar(id,"No contestó",{seguimiento:d.seguimiento&&d.seguimiento>hoy()?d.seguimiento:masDias(1)});
+  else registrar(id,"Hablé con el negocio",d.estado==="Pendiente"?{estado:"Contactado",ultimo:hoy()}:{});
+  render();return}
+ const fu=e.target.closest("[data-fu]");
+ if(fu){e.preventDefault();const n=+fu.dataset.fu;save(id,{seguimiento:n?masDias(n):""},n?"Seguimiento: "+fecha(masDias(n)):"Seguimiento quitado");render()}
+});
+document.addEventListener("change",e=>{
+ const el=e.target.closest(".card [data-k]");if(!el)return;
+ const id=el.closest(".card").dataset.id;save(id,{[el.dataset.k]:el.value});
+ if(["tel","seguimiento","web"].includes(el.dataset.k))render();
+});
+["q","fSub","fOrd"].forEach(i=>$("#"+i).addEventListener("input",render));
+
+// ---- Agregar prospecto
+$("#add").onclick=()=>{$("#fAdd").reset();if(cat)$("#addCat").value=cat;$("#dlgAdd").showModal()};
+$("#addCancel").onclick=()=>$("#dlgAdd").close();
+$("#fAdd").onsubmit=e=>{
+ const f=Object.fromEntries(new FormData(e.target));if(!f.nombre.trim())return;
+ const id="m:"+Date.now();
+ db.__meta.extra.push({id,cat:f.cat,sub:f.sub.trim(),nombre:f.nombre.trim(),tel:f.tel.trim(),lugar:f.lugar.trim()});
+ db[id]=Object.assign(get(id),{notas:f.notas.trim(),hist:[{f:hoy(),h:hora(),t:"Agregado a mano",c:false}]});
+ persist();TODOS=construir();toast("Prospecto agregado");render();
+};
+
+// ---- Respaldo
 const dlg=$("#dlg");$("#opts").onclick=()=>dlg.showModal();$("#bClose").onclick=()=>dlg.close();
 function bajar(nombre,texto,tipo){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([texto],{type:tipo}));a.download=nombre;a.click();URL.revokeObjectURL(a.href)}
-$("#bJson").onclick=()=>bajar(`crm-medicos-${hoy()}.json`,JSON.stringify(db,null,1),"application/json");
+$("#bJson").onclick=()=>bajar(`crm-neurovector-${hoy()}.json`,JSON.stringify(db,null,1),"application/json");
 $("#bCsv").onclick=()=>{
- const cols=["Especialidad","Nombre","Especialidades","Lugar","Precio","Celtara","Doctoralia","Estado","Último cambio","Teléfono","¿Página web?","Seguimiento","Paquete","Monto","Notas"];
+ const cols=["Categoría","Giro","Nombre","Teléfono","Dirección","Calificación","Reseñas","Red social","Enlace","Estado","Último cambio","¿Página web?","Seguimiento","Paquete","Monto","Notas","Intentos"];
  const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
- const rows=MEDICOS.map(m=>{const d=get(m.id);return[m.esp,m.nombre,m.espec,m.lugar,m.precio,m.celtara?"Sí":"",m.url,d.estado,d.ultimo,d.tel,d.web,d.seguimiento,d.paquete,d.monto,d.notas].map(q).join(",")});
- bajar(`crm-medicos-${hoy()}.csv`,"﻿"+[cols.map(q).join(","),...rows].join("\r\n"),"text/csv");
+ const rows=TODOS.map(p=>{const d=get(p.id);return[p.cat,p.sub,p.nombre,telDe(p),p.lugar,p.rating,p.resenas,p.red,p.link,d.estado,d.ultimo,d.web,d.seguimiento,d.paquete,d.monto,d.notas,d.hist.length].map(q).join(",")});
+ bajar(`crm-neurovector-${hoy()}.csv`,"﻿"+[cols.map(q).join(","),...rows].join("\r\n"),"text/csv");
 };
 $("#bImp").onclick=()=>$("#file").click();
 $("#file").onchange=async e=>{
  const f=e.target.files[0];if(!f)return;
  try{const data=JSON.parse(await f.text());if(typeof data!=="object"||Array.isArray(data))throw 0;
   if(!confirm("Esto reemplaza lo que hay en este navegador con el respaldo. ¿Continuar?"))return;
-  db=data;localStorage.setItem(KEY,JSON.stringify(db));render();dlg.close();toast("Respaldo cargado");
+  db=data;db.__meta=db.__meta||{meta:10,extra:[]};persist();TODOS=construir();$("#meta").value=db.__meta.meta;render();dlg.close();toast("Respaldo cargado");
  }catch{alert("Ese archivo no es un respaldo válido.")}
  e.target.value="";
 };
