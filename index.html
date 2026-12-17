@@ -148,7 +148,9 @@ dialog form .f{margin-top:8px}
  <button class="btn" id="bJson">⬇ Descargar respaldo (.json)</button>
  <button class="btn" id="bCsv">⬇ Descargar para Excel (.csv)</button>
  <button class="btn" id="bImp">⬆ Cargar respaldo (.json)</button>
+ <button class="btn" id="bMerge">⬆ Sumar avances (.json) <small>— mezcla sin borrar lo que ya tienes</small></button>
  <input type="file" id="file" accept=".json,application/json" hidden>
+ <input type="file" id="fileMerge" accept=".json,application/json" hidden>
  <button class="btn" id="bClose" style="text-align:center;background:var(--ink);color:#fff">Cerrar</button>
 </dialog>
 
@@ -370,6 +372,18 @@ $("#file").onchange=async e=>{
   if(!confirm("Esto reemplaza lo que hay en este navegador con el respaldo. ¿Continuar?"))return;
   db=data;db.__meta=db.__meta||{meta:10,extra:[]};persist();TODOS=construir();$("#meta").value=db.__meta.meta;render();dlg.close();toast("Respaldo cargado");
  }catch{alert("Ese archivo no es un respaldo válido.")}
+ e.target.value="";
+};
+// Sumar avances: mezcla un .json con lo que ya hay, sin reemplazar el resto
+$("#bMerge").onclick=()=>$("#fileMerge").click();
+$("#fileMerge").onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{const data=JSON.parse(await f.text());if(typeof data!=="object"||Array.isArray(data))throw 0;
+  let n=0;
+  Object.keys(data).forEach(k=>{if(k==="__meta")return;db[k]=data[k];n++});
+  (data.__meta&&data.__meta.extra||[]).forEach(x=>{if(!db.__meta.extra.some(y=>y.id===x.id))db.__meta.extra.push(x)});
+  persist();TODOS=construir();render();dlg.close();toast(n+" prospectos actualizados");
+ }catch{alert("Ese archivo no es válido.")}
  e.target.value="";
 };
 // En pantallas chicas, la rueda del mouse también mueve las categorías hacia los lados
